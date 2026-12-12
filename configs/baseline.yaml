@@ -1,0 +1,19 @@
+version: baseline-v1
+
+embedding:
+  model: intfloat/multilingual-e5-small
+  dimension: 384
+  device: cpu
+  normalize: true
+
+chunking:
+  size_words: 150
+  overlap_words: 30
+
+retrieval:
+  strategy: dense
+  top_k: 5
+  candidate_k: 5
+
+reranking:
+  enabled: false
