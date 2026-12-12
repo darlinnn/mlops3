@@ -20,6 +20,18 @@ class Settings(BaseSettings):
     enable_fault_injection: bool = False
     retrieval_top_k: int = 5
 
+    # LLM configuration
+    llm_api_key: str = ""
+    llm_base_url: str = "https://api.groq.com/openai/v1"
+    llm_model: str = "openai/gpt-oss-20b"
+
+    llm_timeout_sec: float = 30.0
+    llm_max_output_tokens: int = 1024
+
+    # Business Tools API
+    tools_base_url: str = "http://127.0.0.1:8001"
+    tools_timeout_sec: float = 10.0
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
