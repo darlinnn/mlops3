@@ -6,6 +6,11 @@ from pydantic_settings import (
 
 class Settings(BaseSettings):
 
+    token_alice: str = ""
+    token_anton: str = ""
+    token_olga: str = ""
+    token_boris: str = ""
+    
     database_url: str
 
     embedding_model: str = (
