@@ -32,6 +32,12 @@ class Settings(BaseSettings):
     tools_base_url: str = "http://127.0.0.1:8001"
     tools_timeout_sec: float = 10.0
 
+    # Agent limits
+    agent_max_steps: int = 6
+    agent_max_tool_calls: int = 10
+    agent_max_repeated_calls: int = 2
+    agent_timeout_sec: float = 90.0
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
