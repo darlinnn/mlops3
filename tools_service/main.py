@@ -9,6 +9,12 @@ from tools_service.models import (
     ServiceStatus,
     Ticket,
 )
+import secrets
+
+from fastapi import Header
+
+from app.config import settings
+from tools_service.models import CreateTicketRequest
 
 from tools_service import repository
 
@@ -94,3 +100,54 @@ def ticket(
         )
 
     return result
+
+@app.post("/tickets", response_model=Ticket)
+def create_ticket(
+        request: CreateTicketRequest,
+
+        idempotency_key: str = Header(
+            alias="Idempotency-Key",
+            min_length=1,
+            max_length=128,
+        ),
+
+        write_token: str = Header(
+            default="",
+            alias="X-Tools-Write-Token",
+        ),
+
+        identity: Identity = Depends(authenticate),
+):
+
+    expected_token = settings.tools_write_token
+
+    if not expected_token or not secrets.compare_digest(
+            write_token.encode(),
+            expected_token.encode(),
+    ):
+        raise HTTPException(
+            status_code=403,
+            detail="Write operation is not authorized",
+        )
+
+    try:
+        return repository.create_ticket(
+            request=request,
+            identity=identity,
+            idempotency_key=idempotency_key,
+        )
+
+    except repository.IdempotencyConflict:
+        raise HTTPException(
+            status_code=409,
+            detail=(
+                "Idempotency key already used "
+                "with different request content"
+            ),
+        )
+
+    except repository.UnknownService:
+        raise HTTPException(
+            status_code=404,
+            detail="Service not found",
+        )

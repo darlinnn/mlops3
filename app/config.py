@@ -10,7 +10,8 @@ class Settings(BaseSettings):
     token_anton: str = ""
     token_olga: str = ""
     token_boris: str = ""
-    
+    tools_write_token: str = ""
+
     database_url: str
 
     embedding_model: str = (

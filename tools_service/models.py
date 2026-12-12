@@ -1,7 +1,7 @@
 from typing import Literal
 
 from pydantic import BaseModel
-
+from pydantic import ConfigDict, Field
 
 class Account(BaseModel):
     tenant_id: str
@@ -33,3 +33,26 @@ class Ticket(BaseModel):
     description: str
     priority: Literal["P1", "P2", "P3"]
     status: Literal["open", "in_progress", "closed"]
+
+class CreateTicketRequest(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+        str_strip_whitespace=True,
+    )
+
+    service_id: str = Field(
+        min_length=1,
+        max_length=100,
+    )
+
+    subject: str = Field(
+        min_length=1,
+        max_length=200,
+    )
+
+    description: str = Field(
+        min_length=1,
+        max_length=5000,
+    )
+
+    priority: Literal["P1", "P2", "P3"]

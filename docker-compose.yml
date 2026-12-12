@@ -15,6 +15,7 @@ services:
       - postgres_data:/var/lib/postgresql/data
       - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
       - ./db/business.sql:/docker-entrypoint-initdb.d/02-business.sql:ro
+      - ./db/ticket_idempotency.sql:/docker-entrypoint-initdb.d/03-ticket-idempotency.sql:ro
 
     healthcheck:
       test:
