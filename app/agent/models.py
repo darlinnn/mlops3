@@ -16,7 +16,7 @@ class AgentResult(BaseModel):
     ]
 
     llm_calls: int = 0
-
+    llm_retries: int = 0
     tool_calls: int = 0
 
     tool_results: list[ToolResult] = Field(
