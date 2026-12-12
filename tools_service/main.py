@@ -10,7 +10,7 @@ from tools_service.models import (
     Ticket,
 )
 import secrets
-
+import time
 from fastapi import Header
 
 from app.config import settings
@@ -116,6 +116,11 @@ def create_ticket(
             alias="X-Tools-Write-Token",
         ),
 
+        fault: str = Header(
+            default="",
+            alias="X-Test-Fault",
+        ),
+
         identity: Identity = Depends(authenticate),
 ):
 
@@ -130,12 +135,32 @@ def create_ticket(
             detail="Write operation is not authorized",
         )
 
+    if fault:
+        if not settings.enable_fault_injection:
+            raise HTTPException(
+                status_code=403,
+                detail="Fault injection is disabled",
+            )
+
+        if fault != "timeout_after_commit":
+            raise HTTPException(
+                status_code=400,
+                detail="Unknown fault type",
+            )
+
     try:
-        return repository.create_ticket(
+        ticket = repository.create_ticket(
             request=request,
             identity=identity,
             idempotency_key=idempotency_key,
         )
+
+        # At this point the database transaction
+        # has already been committed.
+        if fault == "timeout_after_commit":
+            time.sleep(5)
+
+        return ticket
 
     except repository.IdempotencyConflict:
         raise HTTPException(

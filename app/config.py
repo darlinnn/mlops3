@@ -17,7 +17,7 @@ class Settings(BaseSettings):
     embedding_model: str = (
         "intfloat/multilingual-e5-small"
     )
-
+    enable_fault_injection: bool = False
     retrieval_top_k: int = 5
 
     model_config = SettingsConfigDict(
