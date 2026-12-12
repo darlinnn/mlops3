@@ -43,6 +43,12 @@ class Settings(BaseSettings):
     llm_retry_base_delay_sec: float = 1.0
     llm_retry_max_delay_sec: float = 60.0
 
+    # Conversation history
+    conversation_history_limit: int = 20
+
+    # Semantic memory
+    memory_top_k: int = 3
+    memory_max_text_length: int = 2000
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",

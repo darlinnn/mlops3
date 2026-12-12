@@ -16,6 +16,7 @@ services:
       - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
       - ./db/business.sql:/docker-entrypoint-initdb.d/02-business.sql:ro
       - ./db/ticket_idempotency.sql:/docker-entrypoint-initdb.d/03-ticket-idempotency.sql:ro
+      - ./db/agent_memory.sql:/docker-entrypoint-initdb.d/04-agent-memory.sql:ro
 
     healthcheck:
       test:
