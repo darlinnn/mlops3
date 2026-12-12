@@ -12,7 +12,12 @@ from app.knowledge.retriever import PostgresRetriever
 from app.tools.client import ToolsClient
 from app.tools.models import ToolContext
 from app.tools.registry import ToolRegistry
+import logging
 
+logging.basicConfig(
+    level=logging.WARNING,
+    format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+)
 
 async def main():
 

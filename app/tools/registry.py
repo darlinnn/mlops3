@@ -221,7 +221,22 @@ class ToolRegistry:
             if account.tenant_id != context.identity.tenant_id:
                 raise ValueError("Tenant mismatch")
 
-            return account.model_dump()
+            data = account.model_dump()
+
+            data["storage_free_gib"] = max(
+                0.0,
+                account.storage_limit_gib
+                - account.storage_used_gib,
+                )
+
+            data["storage_used_percent"] = round(
+                account.storage_used_gib
+                / account.storage_limit_gib
+                * 100,
+                2,
+                )
+
+            return data
 
         if name == "get_service_status":
 

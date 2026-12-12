@@ -14,6 +14,15 @@ from app.tools.models import ToolContext, ToolResult
 from app.tools.registry import ToolRegistry
 from app.tools.schemas import TOOL_MODELS
 
+import logging
+
+from openai import (
+    APIStatusError,
+    APIConnectionError,
+    APITimeoutError,
+)
+
+logger = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -270,7 +279,48 @@ class Agent:
                 error_code="TIMEOUT",
             )
 
-        except Exception:
+        except APITimeoutError:
+            logger.warning("LLM provider timeout")
+
+            return finish(
+                answer="Превышено время ожидания LLM.",
+                status="error",
+                error_code="LLM_TIMEOUT",
+            )
+
+        except APIStatusError as exc:
+
+            status_code = exc.status_code
+            provider_code = getattr(exc, "code", None)
+
+            logger.warning(
+                "LLM provider error: HTTP %s, code=%s",
+                status_code,
+                provider_code,
+            )
+
+            return finish(
+                answer="Ошибка обращения к LLM.",
+                status="error",
+                error_code=f"LLM_HTTP_{status_code}",
+            )
+
+        except APIConnectionError:
+            logger.warning("LLM connection error")
+
+            return finish(
+                answer="LLM временно недоступна.",
+                status="error",
+                error_code="LLM_CONNECTION_ERROR",
+            )
+
+        except Exception as exc:
+
+            logger.error(
+                "Agent execution failed: %s",
+                type(exc).__name__,
+            )
+
             return finish(
                 answer=(
                     "Произошла ошибка обработки запроса."
