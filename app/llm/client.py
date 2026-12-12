@@ -10,7 +10,7 @@ from app.llm.models import (
     TokenUsage,
     ToolCall,
 )
-
+from app.llm.retry import execute_with_retry
 
 class LLMClient:
 
@@ -49,15 +49,23 @@ class LLMClient:
             params["tools"] = tools
             params["tool_choice"] = "auto"
 
-        async with asyncio.timeout(
-                settings.llm_timeout_sec
-        ):
-            response = await (
-                self.client.chat.completions.create(
-                    **params
+        async def request():
+            async with asyncio.timeout(
+                    settings.llm_timeout_sec
+            ):
+                return await (
+                    self.client.chat.completions.create(
+                        **params
+                    )
                 )
-            )
 
+
+        response, retry_count = await execute_with_retry(
+            operation=request,
+            max_retries=settings.llm_max_retries,
+            base_delay=settings.llm_retry_base_delay_sec,
+            max_delay=settings.llm_retry_max_delay_sec,
+        )
         latency_ms = (
                              time.perf_counter() - started
                      ) * 1000
@@ -97,7 +105,7 @@ class LLMClient:
             usage=usage,
             latency_ms=latency_ms,
             finish_reason=choice.finish_reason,
+            retry_count=retry_count,
         )
-
     async def close(self):
         await self.client.close()

@@ -38,6 +38,11 @@ class Settings(BaseSettings):
     agent_max_repeated_calls: int = 2
     agent_timeout_sec: float = 90.0
 
+    # LLM retry policy
+    llm_max_retries: int = 2
+    llm_retry_base_delay_sec: float = 1.0
+    llm_retry_max_delay_sec: float = 60.0
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",

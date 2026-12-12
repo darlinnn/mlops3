@@ -16,6 +16,8 @@ class TokenUsage(BaseModel):
 class LLMResponse(BaseModel):
     model: str
     content: str | None = None
+    retry_count: int = 0
+    llm_retries: int = 0
 
     tool_calls: list[ToolCall] = Field(
         default_factory=list

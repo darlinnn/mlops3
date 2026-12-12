@@ -94,6 +94,7 @@ class Agent:
 
         llm_calls = 0
         tool_calls = 0
+        llm_retries = 0
 
         usage_values = {
             "input_tokens": [],
@@ -132,6 +133,7 @@ class Agent:
                                    time.perf_counter() - started
                            ) * 1000,
                 error_code=error_code,
+                llm_retries=llm_retries,
             )
 
         try:
@@ -148,6 +150,7 @@ class Agent:
                         messages=messages,
                         tools=self.registry.definitions(),
                     )
+                    llm_retries += response.retry_count
 
                     for name in usage_values:
                         usage_values[name].append(
