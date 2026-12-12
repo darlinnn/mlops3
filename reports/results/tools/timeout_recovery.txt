@@ -1,0 +1,6 @@
+Idempotency key: timeout-test-d3b712a9155e3e41
+PASS: client received expected timeout
+Recovered ticket: T-0ae5ef5b83844c47ae2a50dd455d9335
+PASS: retry returned the same ticket
+PASS: ticket exists in business storage
+TIMEOUT RECOVERY TEST PASSED

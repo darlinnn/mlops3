@@ -1,0 +1,48 @@
+STEP 1: LLM response
+{
+  "model": "openai/gpt-oss-20b",
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "fc_d71ec999-ad78-4d84-a789-1ee1373901e6",
+      "name": "get_account",
+      "arguments": "{}"
+    }
+  ],
+  "usage": {
+    "input_tokens": 168,
+    "output_tokens": 52,
+    "total_tokens": 220
+  },
+  "latency_ms": 544.6296939999229,
+  "finish_reason": "tool_calls"
+}
+
+PASS: correct tool selected
+
+STEP 2: Tool result
+{
+  "tenant_id": "aurora",
+  "name": "Aurora",
+  "plan": "Team",
+  "region": "eu",
+  "storage_used_gib": 480,
+  "storage_limit_gib": 500
+}
+
+STEP 3: Final response
+{
+  "model": "openai/gpt-oss-20b",
+  "content": "Ваш тариф — **Team**.",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 233,
+    "output_tokens": 36,
+    "total_tokens": 269
+  },
+  "latency_ms": 471.95193999959884,
+  "finish_reason": "stop"
+}
+
+PASS: answer uses tool result
+LLM TOOL CALLING TEST PASSED

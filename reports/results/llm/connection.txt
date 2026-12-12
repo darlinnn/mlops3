@@ -1,0 +1,14 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "content": "Привет! Я — помощник службы поддержки NimbusDesk. Чем могу помочь?",
+  "tool_calls": [],
+  "usage": {
+    "input_tokens": 99,
+    "output_tokens": 74,
+    "total_tokens": 173
+  },
+  "latency_ms": 349.0274280002268,
+  "finish_reason": "stop"
+}
+
+LLM CONNECTION TEST PASSED

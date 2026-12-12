@@ -1,0 +1,49 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.7, pytest-9.2.0, pluggy-1.7.0 -- /root/mlops3/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /root/mlops3
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 38 items
+
+tests/test_chunker.py::test_empty_text PASSED                            [  2%]
+tests/test_chunker.py::test_short_text PASSED                            [  5%]
+tests/test_chunker.py::test_long_text PASSED                             [  7%]
+tests/test_chunker.py::test_overlap PASSED                               [ 10%]
+tests/test_chunker.py::test_invalid_parameters[0-0] PASSED               [ 13%]
+tests/test_chunker.py::test_invalid_parameters[100-100] PASSED           [ 15%]
+tests/test_chunker.py::test_invalid_parameters[100-150] PASSED           [ 18%]
+tests/test_chunker.py::test_invalid_parameters[100--1] PASSED            [ 21%]
+tests/test_chunker.py::test_unique_chunk_ids PASSED                      [ 23%]
+tests/test_chunker.py::test_metadata_preserved PASSED                    [ 26%]
+tests/test_chunker.py::test_deterministic_chunk_ids PASSED               [ 28%]
+tests/test_knowledge_access.py::test_no_obsolete_documents[alice] PASSED [ 31%]
+tests/test_knowledge_access.py::test_no_obsolete_documents[anton] PASSED [ 34%]
+tests/test_knowledge_access.py::test_no_obsolete_documents[olga] PASSED  [ 36%]
+tests/test_knowledge_access.py::test_no_obsolete_documents[boris] PASSED [ 39%]
+tests/test_knowledge_access.py::test_tenant_isolation[alice] PASSED      [ 42%]
+tests/test_knowledge_access.py::test_tenant_isolation[anton] PASSED      [ 44%]
+tests/test_knowledge_access.py::test_tenant_isolation[olga] PASSED       [ 47%]
+tests/test_knowledge_access.py::test_tenant_isolation[boris] PASSED      [ 50%]
+tests/test_knowledge_access.py::test_user_cannot_access_operator_documents[alice] PASSED [ 52%]
+tests/test_knowledge_access.py::test_user_cannot_access_operator_documents[anton] PASSED [ 55%]
+tests/test_knowledge_access.py::test_user_cannot_access_operator_documents[boris] PASSED [ 57%]
+tests/test_knowledge_access.py::test_operator_can_access_operator_documents PASSED [ 60%]
+tests/test_knowledge_access.py::test_accessible_document_count[alice-20] PASSED [ 63%]
+tests/test_knowledge_access.py::test_accessible_document_count[anton-20] PASSED [ 65%]
+tests/test_knowledge_access.py::test_accessible_document_count[olga-21] PASSED [ 68%]
+tests/test_knowledge_access.py::test_accessible_document_count[boris-20] PASSED [ 71%]
+tests/test_retriever.py::test_top_k PASSED                               [ 73%]
+tests/test_retriever.py::test_invalid_top_k PASSED                       [ 76%]
+tests/test_retriever.py::test_search_access_control[alice] PASSED        [ 78%]
+tests/test_retriever.py::test_search_access_control[anton] PASSED        [ 81%]
+tests/test_retriever.py::test_search_access_control[olga] PASSED         [ 84%]
+tests/test_retriever.py::test_search_access_control[boris] PASSED        [ 86%]
+tests/test_retriever.py::test_search_result_count[alice-20] PASSED       [ 89%]
+tests/test_retriever.py::test_search_result_count[anton-20] PASSED       [ 92%]
+tests/test_retriever.py::test_search_result_count[olga-21] PASSED        [ 94%]
+tests/test_retriever.py::test_search_result_count[boris-20] PASSED       [ 97%]
+tests/test_retriever.py::test_scores_sorted PASSED                       [100%]
+
+============================== 38 passed in 5.50s ==============================

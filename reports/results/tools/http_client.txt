@@ -1,0 +1,32 @@
+PASS: get_account
+{
+  "tenant_id": "aurora",
+  "name": "Aurora",
+  "plan": "Team",
+  "region": "eu",
+  "storage_used_gib": 480.0,
+  "storage_limit_gib": 500.0
+}
+
+PASS: get_service_status
+{
+  "service_id": "upload",
+  "region": "eu",
+  "status": "degraded",
+  "incident_id": "INC-17",
+  "description": "Увеличено время загрузки файлов; потери данных не обнаружено."
+}
+
+PASS: get_ticket
+{
+  "ticket_id": "T100",
+  "user_id": "alice",
+  "tenant_id": "aurora",
+  "service_id": "upload",
+  "subject": "Медленная загрузка",
+  "description": "Загрузка файлов занимает больше времени.",
+  "priority": "P2",
+  "status": "open"
+}
+
+TOOLS CLIENT TEST PASSED

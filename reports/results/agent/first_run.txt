@@ -1,0 +1,250 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5386.20it/s]
+
+======================================================================
+QUESTION: Какой у меня тариф?
+{
+  "answer": "Тариф вашей организации — **Team** (план Team).  \nТекущий регион : eu.  \nХранилище: 480 GiB из 500 GiB доступно.  \n\nИнформация получена по запросу `get_account`.",
+  "status": "completed",
+  "llm_calls": 2,
+  "tool_calls": 1,
+  "tool_results": [
+    {
+      "tool_call_id": "fc_cf0c2362-84fd-4f60-a8ee-20d18d288fcf",
+      "tool_name": "get_account",
+      "success": true,
+      "data": {
+        "tenant_id": "aurora",
+        "name": "Aurora",
+        "plan": "Team",
+        "region": "eu",
+        "storage_used_gib": 480.0,
+        "storage_limit_gib": 500.0
+      },
+      "error_code": null,
+      "error_message": null,
+      "latency_ms": 36.462218000451685
+    }
+  ],
+  "usage": {
+    "input_tokens": 1785,
+    "output_tokens": 226,
+    "total_tokens": 2011
+  },
+  "latency_ms": 1421.7809379988466,
+  "error_code": null
+}
+
+======================================================================
+QUESTION: Есть ли сейчас проблемы с загрузкой файлов?
+{
+  "answer": "Да, в данный момент сервис **upload** находится в состоянии *degraded*.  \nСогласно последнему оповещению (INC‑17) время загрузки файлов увеличено, но потерей данных пока не обнаружено. Если у вас возникают проблемы с загрузкой, пожалуйста, уточните тип ошибки или сообщение об ошибке – это поможет ускорить разбор ситуации.",
+  "status": "completed",
+  "llm_calls": 2,
+  "tool_calls": 1,
+  "tool_results": [
+    {
+      "tool_call_id": "fc_77dd3825-3eed-460c-87dd-21605c170d9d",
+      "tool_name": "get_service_status",
+      "success": true,
+      "data": {
+        "service_id": "upload",
+        "region": "eu",
+        "status": "degraded",
+        "incident_id": "INC-17",
+        "description": "Увеличено время загрузки файлов; потери данных не обнаружено."
+      },
+      "error_code": null,
+      "error_message": null,
+      "latency_ms": 88.56951000052504
+    }
+  ],
+  "usage": {
+    "input_tokens": 1799,
+    "output_tokens": 229,
+    "total_tokens": 2028
+  },
+  "latency_ms": 1061.036035998768,
+  "error_code": null
+}
+
+======================================================================
+QUESTION: Проверь, сколько свободного места в моей организации и есть ли проблемы с загрузкой файлов.
+{
+  "answer": "Ваша организация использует 480 GiB из доступных 500 GiB, значит свободно **20 GiB**.\n\nСервис загрузки файлов (`upload`) сейчас находится в статусе **degraded**: время загрузки увеличено, но потери данных не обнаружено (инцидент INC‑17). Если вам потребуется более подробная информация о причинах или ожидаемое время восстановления, дайте знать.",
+  "status": "completed",
+  "llm_calls": 3,
+  "tool_calls": 2,
+  "tool_results": [
+    {
+      "tool_call_id": "fc_85b3998e-3b67-4b17-aba7-7e9efa409456",
+      "tool_name": "get_account",
+      "success": true,
+      "data": {
+        "tenant_id": "aurora",
+        "name": "Aurora",
+        "plan": "Team",
+        "region": "eu",
+        "storage_used_gib": 480.0,
+        "storage_limit_gib": 500.0
+      },
+      "error_code": null,
+      "error_message": null,
+      "latency_ms": 35.545923999961815
+    },
+    {
+      "tool_call_id": "fc_c1a33488-6a5e-4f2f-96b4-a2eddbbe61f4",
+      "tool_name": "get_service_status",
+      "success": true,
+      "data": {
+        "service_id": "upload",
+        "region": "eu",
+        "status": "degraded",
+        "incident_id": "INC-17",
+        "description": "Увеличено время загрузки файлов; потери данных не обнаружено."
+      },
+      "error_code": null,
+      "error_message": null,
+      "latency_ms": 43.340913000065484
+    }
+  ],
+  "usage": {
+    "input_tokens": 2861,
+    "output_tokens": 390,
+    "total_tokens": 3251
+  },
+  "latency_ms": 2212.3805419996643,
+  "error_code": null
+}
+
+======================================================================
+QUESTION: Как поделиться файлом с коллегами?
+{
+  "answer": "Произошла ошибка обработки запроса.",
+  "status": "error",
+  "llm_calls": 2,
+  "tool_calls": 1,
+  "tool_results": [
+    {
+      "tool_call_id": "fc_3109f844-aeaf-4e3d-a607-9614d34f9fd1",
+      "tool_name": "search_knowledge",
+      "success": true,
+      "data": {
+        "query": "поделиться файлом с коллегами NimbusDesk как делиться файлом",
+        "top_k": 5,
+        "count": 5,
+        "chunks": [
+          {
+            "chunk_id": "deleted_retention_v2_0",
+            "document_id": "deleted_retention",
+            "version": 2,
+            "chunk_index": 0,
+            "title": "Восстановление удалённых файлов",
+            "text": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+            "scope": "public",
+            "tenant_id": null,
+            "status": "current",
+            "source_kind": "manual",
+            "score": 0.8518587527443465
+          },
+          {
+            "chunk_id": "linux_client_v1_0",
+            "document_id": "linux_client",
+            "version": 1,
+            "chunk_index": 0,
+            "title": "Работа в Linux",
+            "text": "В Linux доступен веб-интерфейс NimbusDesk. Для API-примеров можно использовать curl. Официального настольного клиента для Linux нет. Установка расширений ядра, запуск от root и отключение проверки TLS не требуются.",
+            "scope": "public",
+            "tenant_id": null,
+            "status": "current",
+            "source_kind": "manual",
+            "score": 0.8340411881183885
+          },
+          {
+            "chunk_id": "upload_limits_v2_0",
+            "document_id": "upload_limits",
+            "version": 2,
+            "chunk_index": 0,
+            "title": "Размер загружаемого файла",
+            "text": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+            "scope": "public",
+            "tenant_id": null,
+            "status": "current",
+            "source_kind": "manual",
+            "score": 0.81215491149963
+          },
+          {
+            "chunk_id": "version_history_v1_0",
+            "document_id": "version_history",
+            "version": 1,
+            "chunk_index": 0,
+            "title": "Версии файлов",
+            "text": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+            "scope": "public",
+            "tenant_id": null,
+            "status": "current",
+            "source_kind": "manual",
+            "score": 0.8060583587850133
+          },
+          {
+            "chunk_id": "roles_v1_0",
+            "document_id": "roles",
+            "version": 1,
+            "chunk_index": 0,
+            "title": "Роли в приложении",
+            "text": "Читатель просматривает доступные файлы; редактор также загружает файлы и восстанавливает версии; администратор управляет участниками, тарифом и публичными ссылками. Роль оператора поддержки даёт чтение обращений своей организации и не делает его администратором файлов.",
+            "scope": "public",
+            "tenant_id": null,
+            "status": "current",
+            "source_kind": "manual",
+            "score": 0.8032649393957926
+          }
+        ]
+      },
+      "error_code": null,
+      "error_message": null,
+      "latency_ms": 1721.9075419998262
+    }
+  ],
+  "usage": {
+    "input_tokens": 851,
+    "output_tokens": 74,
+    "total_tokens": 925
+  },
+  "latency_ms": 2506.477595999968,
+  "error_code": "AGENT_ERROR"
+}
+
+======================================================================
+QUESTION: Что происходит с моим обращением T100?
+{
+  "answer": "Произошла ошибка обработки запроса.",
+  "status": "error",
+  "llm_calls": 1,
+  "tool_calls": 0,
+  "tool_results": [],
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "latency_ms": 148.94739400006074,
+  "error_code": "AGENT_ERROR"
+}
+
+======================================================================
+QUESTION: Покажи мне обращение T200.
+{
+  "answer": "Произошла ошибка обработки запроса.",
+  "status": "error",
+  "llm_calls": 1,
+  "tool_calls": 0,
+  "tool_results": [],
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "latency_ms": 150.39312900080404,
+  "error_code": "AGENT_ERROR"
+}

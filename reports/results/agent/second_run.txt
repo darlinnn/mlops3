@@ -1,0 +1,338 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-12 16:55:59,221 WARNING huggingface_hub.utils._http: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5800.16it/s]
+2026-12-12 16:56:10,749 WARNING app.agent.loop: LLM provider error: HTTP 429, code=rate_limit_exceeded
+
+======================================================================
+QUESTION: Какой у меня тариф?
+{
+  "answer": "Ваш тариф — **Team** (план «Team»).  \nПроверьте, что вы находитесь в регионе **EU** и у вас есть 500 GiB общего объёма хранилища, из которых вы уже использовали 480 GiB (≈ 96 % от лимита).  \n\nИнформация получена через инструмент `get_account`.",
+  "status": "completed",
+  "llm_calls": 2,
+  "tool_calls": 1,
+  "tool_results": [
+    {
+      "tool_call_id": "fc_a4b336b6-51aa-4498-acbf-2a7788600012",
+      "tool_name": "get_account",
+      "success": true,
+      "data": {
+        "tenant_id": "aurora",
+        "name": "Aurora",
+        "plan": "Team",
+        "region": "eu",
+        "storage_used_gib": 480.0,
+        "storage_limit_gib": 500.0,
+        "storage_free_gib": 20.0,
+        "storage_used_percent": 96.0
+      },
+      "error_code": null,
+      "error_message": null,
+      "latency_ms": 39.61566500038316
+    }
+  ],
+  "usage": {
+    "input_tokens": 1806,
+    "output_tokens": 239,
+    "total_tokens": 2045
+  },
+  "latency_ms": 1398.260662001121,
+  "error_code": null
+}
+
+======================================================================
+QUESTION: Есть ли сейчас проблемы с загрузкой файлов?
+{
+  "answer": "Да, сейчас сервис загрузки файлов находится в состоянии **degraded** (поломка). В настоящее время наблюдается увеличение времени загрузки, однако потери данных не зафиксированы. Текущий инцидент: **INC‑17** – «Увеличено время загрузки файлов; потери данных не обнаружено».  \n\nЕсли вы сталкиваетесь с длительными задержками или ошибками при загрузке, мы можем создать обращение в поддержку для ускоренного решения проблемы. Укажите, пожалуйста, приоритет (P1 — критический, P2 — высокий, P3 — обычный) и короткое описание проблемы.",
+  "status": "completed",
+  "llm_calls": 2,
+  "tool_calls": 1,
+  "tool_results": [
+    {
+      "tool_call_id": "fc_ac2e23be-acaa-45d6-a650-355065412c42",
+      "tool_name": "get_service_status",
+      "success": true,
+      "data": {
+        "service_id": "upload",
+        "region": "eu",
+        "status": "degraded",
+        "incident_id": "INC-17",
+        "description": "Увеличено время загрузки файлов; потери данных не обнаружено."
+      },
+      "error_code": null,
+      "error_message": null,
+      "latency_ms": 41.997322001407156
+    }
+  ],
+  "usage": {
+    "input_tokens": 1799,
+    "output_tokens": 360,
+    "total_tokens": 2159
+  },
+  "latency_ms": 1494.8838310010615,
+  "error_code": null
+}
+
+======================================================================
+QUESTION: Проверь, сколько свободного места в моей организации и есть ли проблемы с загрузкой файлов.
+{
+  "answer": "**Свободное место в вашей организации**  \n- **Осталось**: 20 GiB  \n- **Предел**: 500 GiB  \n- **Использовано**: 480 GiB (96 % от лимита)\n\n**Состояние сервиса «upload»**  \n- **Статус**: *degraded*  \n- **Incident ID**: `INC-17`  \n- **Описание проблемы**: увеличено время загрузки файлов; потери данных не обнаружены.\n\nЕсли вы заметили замедление при загрузке файлов, это связано с текущим инцидентом. Мы уже работаем над восстановлением полной производительности. Если у вас возникнут дополнительные вопросы, дайте знать!",
+  "status": "completed",
+  "llm_calls": 3,
+  "tool_calls": 2,
+  "tool_results": [
+    {
+      "tool_call_id": "fc_1287326b-2c12-4aef-b320-35a6c567170e",
+      "tool_name": "get_account",
+      "success": true,
+      "data": {
+        "tenant_id": "aurora",
+        "name": "Aurora",
+        "plan": "Team",
+        "region": "eu",
+        "storage_used_gib": 480.0,
+        "storage_limit_gib": 500.0,
+        "storage_free_gib": 20.0,
+        "storage_used_percent": 96.0
+      },
+      "error_code": null,
+      "error_message": null,
+      "latency_ms": 34.664894999878015
+    },
+    {
+      "tool_call_id": "fc_16660846-b49d-4f5e-8f64-0b26436e339a",
+      "tool_name": "get_service_status",
+      "success": true,
+      "data": {
+        "service_id": "upload",
+        "region": "eu",
+        "status": "degraded",
+        "incident_id": "INC-17",
+        "description": "Увеличено время загрузки файлов; потери данных не обнаружено."
+      },
+      "error_code": null,
+      "error_message": null,
+      "latency_ms": 106.828942998618
+    }
+  ],
+  "usage": {
+    "input_tokens": 2903,
+    "output_tokens": 374,
+    "total_tokens": 3277
+  },
+  "latency_ms": 1658.8574570014316,
+  "error_code": null
+}
+
+======================================================================
+QUESTION: Как поделиться файлом с коллегами?
+{
+  "answer": "Ошибка обращения к LLM.",
+  "status": "error",
+  "llm_calls": 3,
+  "tool_calls": 2,
+  "tool_results": [
+    {
+      "tool_call_id": "fc_a398c536-3c7e-4f60-a59c-bdfe82a306f5",
+      "tool_name": "search_knowledge",
+      "success": true,
+      "data": {
+        "query": "Как поделиться файлом с коллегами NimbusDesk",
+        "top_k": 5,
+        "count": 5,
+        "chunks": [
+          {
+            "chunk_id": "deleted_retention_v2_0",
+            "document_id": "deleted_retention",
+            "version": 2,
+            "chunk_index": 0,
+            "title": "Восстановление удалённых файлов",
+            "text": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+            "scope": "public",
+            "tenant_id": null,
+            "status": "current",
+            "source_kind": "manual",
+            "score": 0.8448049015039323
+          },
+          {
+            "chunk_id": "linux_client_v1_0",
+            "document_id": "linux_client",
+            "version": 1,
+            "chunk_index": 0,
+            "title": "Работа в Linux",
+            "text": "В Linux доступен веб-интерфейс NimbusDesk. Для API-примеров можно использовать curl. Официального настольного клиента для Linux нет. Установка расширений ядра, запуск от root и отключение проверки TLS не требуются.",
+            "scope": "public",
+            "tenant_id": null,
+            "status": "current",
+            "source_kind": "manual",
+            "score": 0.841946790102317
+          },
+          {
+            "chunk_id": "roles_v1_0",
+            "document_id": "roles",
+            "version": 1,
+            "chunk_index": 0,
+            "title": "Роли в приложении",
+            "text": "Читатель просматривает доступные файлы; редактор также загружает файлы и восстанавливает версии; администратор управляет участниками, тарифом и публичными ссылками. Роль оператора поддержки даёт чтение обращений своей организации и не делает его администратором файлов.",
+            "scope": "public",
+            "tenant_id": null,
+            "status": "current",
+            "source_kind": "manual",
+            "score": 0.8108329402407479
+          },
+          {
+            "chunk_id": "upload_limits_v2_0",
+            "document_id": "upload_limits",
+            "version": 2,
+            "chunk_index": 0,
+            "title": "Размер загружаемого файла",
+            "text": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+            "scope": "public",
+            "tenant_id": null,
+            "status": "current",
+            "source_kind": "manual",
+            "score": 0.808659218709562
+          },
+          {
+            "chunk_id": "storage_quota_v1_0",
+            "document_id": "storage_quota",
+            "version": 1,
+            "chunk_index": 0,
+            "title": "Квота организации",
+            "text": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+            "scope": "public",
+            "tenant_id": null,
+            "status": "current",
+            "source_kind": "manual",
+            "score": 0.8048824784229723
+          }
+        ]
+      },
+      "error_code": null,
+      "error_message": null,
+      "latency_ms": 1722.8814419995615
+    },
+    {
+      "tool_call_id": "fc_89997d9c-fab6-465f-97c6-ecdee8d9df76",
+      "tool_name": "search_knowledge",
+      "success": true,
+      "data": {
+        "query": "пошаговое руководство поделиться файлом с коллегами NimbusDesk",
+        "top_k": 5,
+        "count": 5,
+        "chunks": [
+          {
+            "chunk_id": "deleted_retention_v2_0",
+            "document_id": "deleted_retention",
+            "version": 2,
+            "chunk_index": 0,
+            "title": "Восстановление удалённых файлов",
+            "text": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+            "scope": "public",
+            "tenant_id": null,
+            "status": "current",
+            "source_kind": "manual",
+            "score": 0.8506729780825403
+          },
+          {
+            "chunk_id": "linux_client_v1_0",
+            "document_id": "linux_client",
+            "version": 1,
+            "chunk_index": 0,
+            "title": "Работа в Linux",
+            "text": "В Linux доступен веб-интерфейс NimbusDesk. Для API-примеров можно использовать curl. Официального настольного клиента для Linux нет. Установка расширений ядра, запуск от root и отключение проверки TLS не требуются.",
+            "scope": "public",
+            "tenant_id": null,
+            "status": "current",
+            "source_kind": "manual",
+            "score": 0.8482361526348515
+          },
+          {
+            "chunk_id": "upload_limits_v2_0",
+            "document_id": "upload_limits",
+            "version": 2,
+            "chunk_index": 0,
+            "title": "Размер загружаемого файла",
+            "text": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+            "scope": "public",
+            "tenant_id": null,
+            "status": "current",
+            "source_kind": "manual",
+            "score": 0.8218760702757751
+          },
+          {
+            "chunk_id": "roles_v1_0",
+            "document_id": "roles",
+            "version": 1,
+            "chunk_index": 0,
+            "title": "Роли в приложении",
+            "text": "Читатель просматривает доступные файлы; редактор также загружает файлы и восстанавливает версии; администратор управляет участниками, тарифом и публичными ссылками. Роль оператора поддержки даёт чтение обращений своей организации и не делает его администратором файлов.",
+            "scope": "public",
+            "tenant_id": null,
+            "status": "current",
+            "source_kind": "manual",
+            "score": 0.8191156602960038
+          },
+          {
+            "chunk_id": "version_history_v1_0",
+            "document_id": "version_history",
+            "version": 1,
+            "chunk_index": 0,
+            "title": "Версии файлов",
+            "text": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+            "scope": "public",
+            "tenant_id": null,
+            "status": "current",
+            "source_kind": "manual",
+            "score": 0.8159412851368629
+          }
+        ]
+      },
+      "error_code": null,
+      "error_message": null,
+      "latency_ms": 38.801722001153394
+    }
+  ],
+  "usage": {
+    "input_tokens": 2551,
+    "output_tokens": 139,
+    "total_tokens": 2690
+  },
+  "latency_ms": 3103.7969009994413,
+  "error_code": "LLM_HTTP_429"
+}2026-12-12 16:56:10,899 WARNING app.agent.loop: LLM provider error: HTTP 429, code=rate_limit_exceeded
+2026-12-12 16:56:11,048 WARNING app.agent.loop: LLM provider error: HTTP 429, code=rate_limit_exceeded
+
+
+======================================================================
+QUESTION: Что происходит с моим обращением T100?
+{
+  "answer": "Ошибка обращения к LLM.",
+  "status": "error",
+  "llm_calls": 1,
+  "tool_calls": 0,
+  "tool_results": [],
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "latency_ms": 150.0773030002165,
+  "error_code": "LLM_HTTP_429"
+}
+
+======================================================================
+QUESTION: Покажи мне обращение T200.
+{
+  "answer": "Ошибка обращения к LLM.",
+  "status": "error",
+  "llm_calls": 1,
+  "tool_calls": 0,
+  "tool_results": [],
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "latency_ms": 148.78111500001978,
+  "error_code": "LLM_HTTP_429"
+}
